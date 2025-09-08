@@ -6,10 +6,6 @@ import axios from 'axios'
 import qs from 'qs'
 import fs from 'fs/promises';
 
-
-console.log("xxx" + process.env.MS_TENANT_ID)
-
-
 const TOKEN_EXPIRY_BUFFER = 5 * 60 * 1000;
 
 export class MSAuthClient {

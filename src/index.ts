@@ -20,9 +20,6 @@ const eventLoader = new EventLoader(msAuthClient, googleAuthClient);
 
 const basicAuth = (): RequestHandler => {
     return (req: Request, res: Response, next: NextFunction): void => {
-
-        console.log("Middleware Request path:", req.path);
-
         const excludedPaths = ['/auth/callback', '/auth/entra/callback'];
         if (excludedPaths.includes(req.path)) {
             return next(); // Skip authentication for excluded paths
@@ -121,7 +118,7 @@ app.get("/prompt", async (req, res) => {
             'https://api.elevenlabs.io/v1/text-to-speech/MbbPUteESkJWr4IAaW35',
             {
                 text: firstChoiceContent,
-                model_id: "eleven_flash_v2_5",
+                model_id: "eleven_v3",
                 language_code: "de",
             },
             {
